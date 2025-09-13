@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- You can change the name in the title -->
+    <title>A Special Surprise for Sarah!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevents scrollbars from flashing during transitions */
+        }
+        .page {
+            display: none; /* Hide all pages by default */
+            animation: fadeIn 0.8s ease-in-out;
+            min-height: 100vh;
+        }
+        .page.active {
+            display: flex; /* Show the active page */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .gift-box {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gift-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2), 0 8px 10px -6px rgba(0,0,0,0.2);
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            animation: fall 5s linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800">
+
+    <div id="app-container" class="w-full h-screen">
+
+        <!-- Page 1: Welcome Screen -->
+        <div id="page-1" class="page active flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-pink-200 to-rose-300">
+            <div class="bg-white/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl">
+                <!-- EDIT NAME: Change "Sarah" to your sister's name -->
+                <h1 class="text-4xl md:text-6xl font-bold text-rose-800 mb-4">Happy Birthday, Sarah!</h1>
+                <p class="text-lg md:text-xl text-rose-700 mb-8">I've coded a little surprise just for you.</p>
+                <button onclick="showPage(2)" class="bg-rose-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-rose-700 transition-transform transform hover:scale-105">
+                    Click to Start
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 2: Heartfelt Message -->
+        <div id="page-2" class="page flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-purple-100 to-pink-200">
+             <div class="bg-white/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl max-w-2xl">
+                <h2 class="text-3xl font-bold text-purple-800 mb-6">A Message For You...</h2>
+                <!-- EDIT MESSAGE: Replace this with your personal message -->
+                <p class="text-lg text-purple-700 leading-relaxed">
+                    "Happy birthday to the most amazing sister in the world! From our childhood adventures to being each other's biggest supporters, every moment with you is a gift. I hope this year brings you all the joy, laughter, and success you deserve. Cheers to you!"
+                </p>
+            </div>
+            <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(1)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(3)" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-full hover:bg-purple-700 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Photo Gallery 1 -->
+        <div id="page-3" class="page flex-col justify-center items-center p-8 bg-gradient-to-br from-teal-100 to-cyan-200">
+            <h2 class="text-3xl font-bold text-teal-800 mb-8 text-center">Remember These Moments?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl">
+                <!-- EDIT PHOTOS: Replace the 'src' links with your photo URLs -->
+                <img src="https://placehold.co/400x400/81e6d9/2c7a7b?text=Your+Photo+1" alt="Memory 1" class="rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <img src="https://placehold.co/400x400/4fd1c5/285e61?text=Your+Photo+2" alt="Memory 2" class="rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <img src="https://placehold.co/400x400/38b2ac/234e52?text=Your+Photo+3" alt="Memory 3" class="rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+            </div>
+             <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(2)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(4)" class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 4: Birthday Song -->
+        <div id="page-4" class="page flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-yellow-100 to-amber-200">
+             <div class="bg-white/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl">
+                <h2 class="text-3xl font-bold text-amber-800 mb-4">A Little Tune for You!</h2>
+                <p class="text-amber-700 mb-6">Click the button to play your birthday song.</p>
+                <button onclick="playBirthdaySong()" class="bg-amber-500 text-white font-bold py-4 px-8 rounded-full shadow-lg hover:bg-amber-600 transition-transform transform hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 inline-block mr-2" viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" /></svg>
+                    Play Song
+                </button>
+            </div>
+             <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(3)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(5)" class="bg-amber-600 text-white font-bold py-2 px-6 rounded-full hover:bg-amber-700 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 5: Funny Memory Message -->
+        <div id="page-5" class="page flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-green-100 to-lime-200">
+             <div class="bg-white/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl max-w-2xl">
+                <h2 class="text-3xl font-bold text-green-800 mb-6">Remember That One Time...</h2>
+                <!-- EDIT MESSAGE: Replace this with a funny memory -->
+                <p class="text-lg text-green-700 leading-relaxed">
+                    "I'll never forget that time we tried to bake a cake without a recipe and ended up with a... well, a 'creative masterpiece'. We laughed so hard we cried! Thanks for all the unforgettable, hilarious moments. Life's never boring with you."
+                </p>
+            </div>
+            <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(4)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(6)" class="bg-green-600 text-white font-bold py-2 px-6 rounded-full hover:bg-green-700 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 6: Photo Gallery 2 -->
+        <div id="page-6" class="page flex-col justify-center items-center p-8 bg-gradient-to-br from-blue-100 to-indigo-200">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">And These Ones Too!</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl">
+                 <!-- EDIT PHOTOS: Replace the 'src' links with your photo URLs -->
+                <img src="https://placehold.co/400x400/90cdf4/2c5282?text=Your+Photo+4" alt="Memory 4" class="rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <img src="https://placehold.co/400x400/63b3ed/2a4365?text=Your+Photo+5" alt="Memory 5" class="rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <img src="https://placehold.co/400x400/4299e1/1a365d?text=Your+Photo+6" alt="Memory 6" class="rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+            </div>
+             <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(5)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(7)" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 7: Gift 1 -->
+        <div id="page-7" class="page flex-col justify-center items-center p-8 text-center bg-gradient-to-br from-red-100 to-orange-200">
+            <h2 class="text-3xl font-bold text-red-800 mb-8">Time for a Gift!</h2>
+            <div id="gift-1-box" onclick="revealGift('gift-1')" class="gift-box bg-red-400 p-16 rounded-lg shadow-xl cursor-pointer">
+                <span class="text-5xl">🎁</span>
+                <p class="text-white font-semibold mt-2">Click to Open!</p>
+            </div>
+            <!-- EDIT GIFT MESSAGE: Change the message inside the <p> tag -->
+            <div id="gift-1-reveal" class="hidden mt-8 bg-white p-8 rounded-lg shadow-xl max-w-md">
+                <h3 class="text-2xl font-bold text-red-700">Surprise!</h3>
+                <p class="mt-4 text-red-600 text-lg">This is a voucher for a shopping spree, on me! Let's go pick out something amazing.</p>
+            </div>
+             <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(6)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(8)" class="bg-red-500 text-white font-bold py-2 px-6 rounded-full hover:bg-red-600 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 8: Messages from Friends/Family -->
+        <div id="page-8" class="page flex-col justify-center items-center p-8 bg-gradient-to-br from-indigo-100 to-violet-200">
+            <h2 class="text-3xl font-bold text-indigo-800 mb-8 text-center">Wishes from a Few Others...</h2>
+            <div class="space-y-6 max-w-2xl w-full">
+                <!-- EDIT MESSAGES: Replace these with messages from others -->
+                <div class="bg-white/60 p-6 rounded-lg shadow-md">
+                    <p class="text-indigo-700">"Happy Birthday! Wishing you a day as fabulous as you are. - From Jane"</p>
+                </div>
+                 <div class="bg-white/60 p-6 rounded-lg shadow-md">
+                    <p class="text-indigo-700">"Hope you have the best day ever! Can't wait to celebrate with you. - Love, Mom & Dad"</p>
+                </div>
+            </div>
+             <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(7)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(9)" class="bg-indigo-600 text-white font-bold py-2 px-6 rounded-full hover:bg-indigo-700 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 9: Gift 2 -->
+        <div id="page-9" class="page flex-col justify-center items-center p-8 text-center bg-gradient-to-br from-emerald-100 to-green-200">
+            <h2 class="text-3xl font-bold text-emerald-800 mb-8">Just One More...</h2>
+             <div id="gift-2-box" onclick="revealGift('gift-2')" class="gift-box bg-emerald-400 p-16 rounded-lg shadow-xl cursor-pointer">
+                <span class="text-5xl">💝</span>
+                <p class="text-white font-semibold mt-2">What could it be?</p>
+            </div>
+            <!-- EDIT GIFT MESSAGE: Change the message inside the <p> tag -->
+            <div id="gift-2-reveal" class="hidden mt-8 bg-white p-8 rounded-lg shadow-xl max-w-md">
+                <h3 class="text-2xl font-bold text-emerald-700">Another Surprise!</h3>
+                <p class="mt-4 text-emerald-600 text-lg">I've booked us a weekend getaway next month to that place you've always wanted to visit!</p>
+            </div>
+             <div class="mt-8 flex space-x-4">
+                <button onclick="showPage(8)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(10)" class="bg-emerald-500 text-white font-bold py-2 px-6 rounded-full hover:bg-emerald-600 transition">Next</button>
+            </div>
+        </div>
+
+        <!-- Page 10: Final Page -->
+        <div id="page-10" class="page flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-pink-200 to-rose-300 relative">
+            <div id="confetti-container" class="absolute inset-0"></div>
+            <div class="bg-white/50 backdrop-blur-sm p-10 rounded-2xl shadow-xl z-10">
+                <!-- EDIT NAME: Change "Sarah" -->
+                <h1 class="text-4xl md:text-6xl font-bold text-rose-800 mb-4">Happy Birthday, Sarah!</h1>
+                <p class="text-lg md:text-xl text-rose-700">I love you more than words can say. Hope you have the best day and the best year ever!</p>
+                 <p class="text-md text-rose-600 mt-6">- Your Loving Sibling</p>
+            </div>
+             <div class="mt-8 flex space-x-4 z-10">
+                <button onclick="showPage(9)" class="bg-gray-300 text-gray-700 font-bold py-2 px-6 rounded-full hover:bg-gray-400 transition">Back</button>
+                <button onclick="showPage(1)" class="bg-rose-600 text-white font-bold py-2 px-6 rounded-full hover:bg-rose-700 transition">Start Over</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 10;
+
+        function showPage(pageNumber) {
+            const oldPage = document.getElementById(`page-${currentPage}`);
+            if (oldPage) {
+                oldPage.classList.remove('active');
+            }
+
+            const newPage = document.getElementById(`page-${pageNumber}`);
+            if (newPage) {
+                newPage.classList.add('active');
+            }
+            
+            currentPage = pageNumber;
+
+            // Trigger confetti on the last page
+            if (pageNumber === 10) {
+                launchConfetti();
+            }
+        }
+
+        function playBirthdaySong() {
+            // Create a synth and connect it to the main output (your speakers)
+            const synth = new Tone.Synth().toDestination();
+            const now = Tone.now();
+
+            // Notes for "Happy Birthday"
+            const notes = [
+                { note: "C4", duration: "8n", time: now },
+                { note: "C4", duration: "8n", time: now + 0.2 },
+                { note: "D4", duration: "4n", time: now + 0.4 },
+                { note: "C4", duration: "4n", time: now + 0.8 },
+                { note: "F4", duration: "4n", time: now + 1.2 },
+                { note: "E4", duration: "2n", time: now + 1.6 },
+
+                { note: "C4", duration: "8n", time: now + 2.4 },
+                { note: "C4", duration: "8n", time: now + 2.6 },
+                { note: "D4", duration: "4n", time: now + 2.8 },
+                { note: "C4", duration: "4n", time: now + 3.2 },
+                { note: "G4", duration: "4n", time: now + 3.6 },
+                { note: "F4", duration: "2n", time: now + 4.0 },
+
+                { note: "C4", duration: "8n", time: now + 4.8 },
+                { note: "C4", duration: "8n", time: now + 5.0 },
+                { note: "C5", duration: "4n", time: now + 5.2 },
+                { note: "A4", duration: "4n", time: now + 5.6 },
+                { note: "F4", duration: "4n", time: now + 6.0 },
+                { note: "E4", duration: "4n", time: now + 6.4 },
+                { note: "D4", duration: "2n", time: now + 6.8 },
+
+                { note: "A#4", duration: "8n", time: now + 7.6 },
+                { note: "A#4", duration: "8n", time: now + 7.8 },
+                { note: "A4", duration: "4n", time: now + 8.0 },
+                { note: "F4", duration: "4n", time: now + 8.4 },
+                { note: "G4", duration: "4n", time: now + 8.8 },
+                { note: "F4", duration: "2n", time: now + 9.2 }
+            ];
+
+            // Trigger the notes
+            notes.forEach(note => {
+                synth.triggerAttackRelease(note.note, note.duration, note.time);
+            });
+            
+            // Start the audio context if it's not already running
+            Tone.start();
+        }
+
+        function revealGift(giftId) {
+            const box = document.getElementById(`${giftId}-box`);
+            const reveal = document.getElementById(`${giftId}-reveal`);
+            if (box && reveal) {
+                box.style.display = 'none';
+                reveal.style.display = 'block';
+            }
+        }
+        
+        function launchConfetti() {
+            const container = document.getElementById('confetti-container');
+            if(!container) return;
+            container.innerHTML = ''; // Clear previous confetti
+            const colors = ['#f43f5e', '#ec4899', '#d946ef', '#a855f7', '#8b5cf6', '#f59e0b', '#34d399'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.top = `${Math.random() * -50}vh`; // Start from above the screen
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                container.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+</html>
